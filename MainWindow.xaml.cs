@@ -15,5 +15,10 @@ namespace WeaponDPSCalculator
             MainWindowViewModel vm = new MainWindowViewModel();
             DataContext = vm;
         }
+
+        private void ColumnDefinition_Scroll(object sender, System.Windows.Controls.Primitives.ScrollEventArgs e)
+        {
+
+        }
     }
 }
