@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewmodel="clr-namespace:WeaponDPSCalculator.ViewModel" d:DataContext="{d:DesignInstance Type=viewmodel:MainWindowViewModel}"
+        xmlns:userControls="clr-namespace:WeaponDPSCalculator.View.UserControls"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
@@ -17,9 +18,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition/>
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0">
-                <TextBox Text="Search" Height="18" Margin="10"/>
-            </Grid>
+            <userControls:SearchBar Grid.Row="0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
             <Grid Grid.Row="1">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                     <Button Content="Add" Height="30" Width="60" Margin="5"
@@ -33,7 +32,7 @@
             <DataGrid 
                     ItemsSource="{Binding Items}"
                     SelectedItem="{Binding SelectedItem}"
-                    Grid.Row="2" AutoGenerateColumns="False">
+                    Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Weapons" Binding="{Binding Name}" Width="*"/>
                 </DataGrid.Columns>
@@ -58,7 +57,7 @@
                 </StackPanel>
             </Grid>
             <Grid Grid.Row="2">
-                <TextBlock Text="{Binding SelectedItem.DPS}" Margin="20" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding SelectedItem.DPS}" Margin="30" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
             </Grid>
         </Grid>
     </Grid>

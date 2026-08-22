@@ -44,7 +44,7 @@ namespace WeaponDPSCalculator.Model
             }
         }
 
-        public double DPS => AttackDamage * AttackSpeed;
+        public string DPS => "DPS: " + AttackDamage * AttackSpeed;
 
         public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string? propertyName = null)

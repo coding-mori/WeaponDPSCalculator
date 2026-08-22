@@ -20,5 +20,10 @@ namespace WeaponDPSCalculator
         {
 
         }
+
+        private void SearchBar_Loaded(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
