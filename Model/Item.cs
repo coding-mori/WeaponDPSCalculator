@@ -1,11 +1,14 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace WeaponDPSCalculator.Model
 {
     internal class Item : INotifyPropertyChanged
     {
         private string name = string.Empty;
+        private string imagePath = string.Empty;
         private double attackDamage;
         private double attackSpeed;
 
@@ -17,6 +20,43 @@ namespace WeaponDPSCalculator.Model
                 if (name == value) return;
                 name = value;
                 OnPropertyChanged();
+            }
+        }
+
+        public string ImagePath
+        {
+            get => imagePath;
+            set
+            {
+                if (imagePath == value) return;
+                imagePath = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(ImageSource));
+            }
+        }
+
+        public ImageSource? ImageSource
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(ImagePath))
+                    return null;
+
+                try
+                {
+                    var uri = new Uri(ImagePath, UriKind.RelativeOrAbsolute);
+                    var bmp = new BitmapImage();
+                    bmp.BeginInit();
+                    bmp.UriSource = uri;
+                    bmp.CacheOption = BitmapCacheOption.OnLoad;
+                    bmp.EndInit();
+                    bmp.Freeze();
+                    return bmp;
+                }
+                catch
+                {
+                    return null;
+                }
             }
         }
 
@@ -44,7 +84,7 @@ namespace WeaponDPSCalculator.Model
             }
         }
 
-        public string DPS => "DPS: " + AttackDamage * AttackSpeed;
+        public string DPS => $"DPS: {AttackDamage * AttackSpeed:F2}";
 
         public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string? propertyName = null)

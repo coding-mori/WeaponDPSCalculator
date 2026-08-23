@@ -18,7 +18,7 @@ namespace WeaponDPSCalculator.ViewModel
         public MainWindowViewModel()
         {
             Items = new ObservableCollection<Item>();
-            Items.Add(new Item { Name = "Sword", AttackDamage = 15, AttackSpeed = 1 });
+            Items.Add(new Item { Name = "Sword", ImagePath = @"C:\Users\ethan\Documents\wpf\WeaponStatsCalculator\Images\sword.jpg", AttackDamage = 15, AttackSpeed = 1 });
             Items.Add(new Item { Name = "Axe", AttackDamage = 25, AttackSpeed = 0.5 });
             Items.Add(new Item { Name = "Bow", AttackDamage = 20, AttackSpeed = 0.7 });
             Items.Add(new Item { Name = "Dagger", AttackDamage = 7, AttackSpeed = 1.5 });

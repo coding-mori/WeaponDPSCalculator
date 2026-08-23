@@ -45,7 +45,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0">
-                <Image HorizontalAlignment="Left" Height="100" Margin="20" VerticalAlignment="Top" Width="100"/>
+                <Image Source="{Binding SelectedItem.ImageSource, TargetNullValue={x:Null}}" HorizontalAlignment="Left" Height="100" Margin="20" VerticalAlignment="Top" Width="100"/>
                 <TextBlock Text="{Binding SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}" FontSize="24" FontWeight="Bold" Margin="140,0,0,0" VerticalAlignment="Center"/>
             </Grid>
             <Grid Grid.Row="1">
