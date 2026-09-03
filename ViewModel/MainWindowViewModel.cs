@@ -1,5 +1,8 @@
-﻿using System.Collections.ObjectModel;
+﻿using Microsoft.Win32;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
+using System.Text.Json;
 using System.Windows.Data;
 using System.Windows.Input;
 using WeaponDPSCalculator.Model;
@@ -9,23 +12,31 @@ namespace WeaponDPSCalculator.ViewModel
 {
     internal class MainWindowViewModel : ViewModelBase
     {
+        private string? currentFilePath = null;
         public ObservableCollection<Item> Items { get; }
+        public RelayCommand SelectImageCommand { get; }
+        public RelayCommand NewCommand { get; }
+        public RelayCommand OpenCommand { get; }
+        public RelayCommand SaveCommand { get; }
+        public RelayCommand SaveAsCommand { get; }
         public RelayCommand AddCommand { get; }
         public RelayCommand DeleteCommand { get; }
-        public RelayCommand SaveCommand { get; }
         private string searchText = string.Empty;
+        public bool HasUnsavedChanges { get; set; } = false;
+        
 
         public MainWindowViewModel()
         {
             Items = new ObservableCollection<Item>();
-            Items.Add(new Item { Name = "Sword", ImagePath = @"C:\Users\ethan\Documents\wpf\WeaponStatsCalculator\Images\sword.jpg", AttackDamage = 15, AttackSpeed = 1 });
-            Items.Add(new Item { Name = "Axe", AttackDamage = 25, AttackSpeed = 0.5 });
-            Items.Add(new Item { Name = "Bow", AttackDamage = 20, AttackSpeed = 0.7 });
-            Items.Add(new Item { Name = "Dagger", AttackDamage = 7, AttackSpeed = 1.5 });
 
+            NewCommand = new RelayCommand(_ => CreateNewFile());
+            OpenCommand = new RelayCommand(_ => OpenFile());
+            SaveCommand = new RelayCommand(_ => SaveFile(), _ => Items.Count > 0);
+            SaveAsCommand = new RelayCommand(_ => SaveFileAs(), _ => Items.Count > 0);
             AddCommand = new RelayCommand(_ => AddItem());
             DeleteCommand = new RelayCommand(_ => DeleteItem(), _ => SelectedItem != null);
-            SaveCommand = new RelayCommand(_ => SaveItem(), _ => CanSave());
+            SelectImageCommand = new RelayCommand(_ => SelectImage(), _ => SelectedItem != null);
+
             ICollectionView view = CollectionViewSource.GetDefaultView(Items);
             view.Filter = FilterWeapons;
         }
@@ -42,27 +53,117 @@ namespace WeaponDPSCalculator.ViewModel
             }
         }
 
+        private void CreateNewFile()
+        {
+            Items.Clear();
+            currentFilePath = null;
+            AddItem();
+        }
+
+        private void OpenFile()
+        {
+            OpenFileDialog openDialog = new OpenFileDialog
+            {
+                Filter = "JSON Files (*.json)|*.json|All Files (*.*)|*.*"
+            };
+
+            if (openDialog.ShowDialog() == true)
+            {
+                try
+                {
+                    currentFilePath = openDialog.FileName;
+
+                    string jsonString = File.ReadAllText(currentFilePath);
+
+                    var loadedItems = JsonSerializer.Deserialize<List<Item>>(jsonString);
+
+                    if (loadedItems != null)
+                    {
+                        Items.Clear();
+
+                        foreach (var item in loadedItems)
+                        {
+                            Items.Add(item);
+                        }
+
+                        SelectedItem = Items[0];
+                    }
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Error opening file: {ex.Message}");
+                }
+            }
+        }
+
+        private void SaveFile()
+        {
+            if (string.IsNullOrEmpty(currentFilePath))
+            {
+                SaveFileAs();
+                return;
+            }
+
+            try
+            {
+                var options = new JsonSerializerOptions { WriteIndented = true };
+
+                string jsonString = JsonSerializer.Serialize(Items, options);
+
+                File.WriteAllText(currentFilePath, jsonString);
+                HasUnsavedChanges = false;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error saving file: {ex.Message}");
+            }
+        }
+
+        private void SaveFileAs()
+        {
+            SaveFileDialog saveDialog = new SaveFileDialog
+            {
+                Filter = "JSON Files (*.json)|*.json",
+                DefaultExt = "json"
+            };
+         
+            if (saveDialog.ShowDialog() == true)
+            {
+                currentFilePath = saveDialog.FileName;
+                SaveFile();
+                HasUnsavedChanges = false;
+            }
+        }
+
         private void AddItem()
         {
-            Items.Add(new Item
+            var newItem = new Item
             {
                 Name = "New Weapon",
                 AttackDamage = 10,
                 AttackSpeed = 1
-            });
+            }; ;
+            Items.Add(newItem);
+            SelectedItem = newItem;
+
+            HasUnsavedChanges = true;
         }
 
         private void DeleteItem()
         {
             if (SelectedItem != null) Items.Remove(SelectedItem);
+            HasUnsavedChanges = true;
         }
 
-        private void SaveItem()
+        private void SelectImage()
         {
-            // placeholder
+            var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "Image Files|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tiff;*.ico|All Files (*.*)|*.*"};
+            if (dialog.ShowDialog() == true && SelectedItem != null)
+            {
+                SelectedItem.ImagePath = dialog.FileName;
+                HasUnsavedChanges = true;
+            }
         }
-
-        private bool CanSave() => SelectedItem != null;
 
         public string SearchText
         {

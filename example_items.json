@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "Sword",
+    "ImagePath": "C:\\Users\\ethan\\Documents\\wpf\\WeaponStatsCalculator\\Images\\sword.jpg",
+    "AttackDamage": 10,
+    "AttackSpeed": 1
+  },
+  {
+    "Name": "Bow",
+    "ImagePath": "C:\\Users\\ethan\\Documents\\wpf\\WeaponStatsCalculator\\Images\\bow.jpg",
+    "AttackDamage": 20,
+    "AttackSpeed": 15
+  },
+  {
+    "Name": "Axe",
+    "ImagePath": "C:\\Users\\ethan\\Documents\\wpf\\WeaponStatsCalculator\\Images\\axe.jpg",
+    "AttackDamage": 20,
+    "AttackSpeed": 0.5
+  }
+]

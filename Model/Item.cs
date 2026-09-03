@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -35,6 +36,7 @@ namespace WeaponDPSCalculator.Model
             }
         }
 
+        [JsonIgnore]
         public ImageSource? ImageSource
         {
             get
@@ -84,7 +86,8 @@ namespace WeaponDPSCalculator.Model
             }
         }
 
-        public string DPS => $"DPS: {AttackDamage * AttackSpeed:F2}";
+        [JsonIgnore]
+        public string DPS => $"DPS: {AttackDamage * (AttackSpeed / 10)}";
 
         public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string? propertyName = null)

@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Input;
 using WeaponDPSCalculator.ViewModel;
 
 namespace WeaponDPSCalculator
@@ -16,14 +17,30 @@ namespace WeaponDPSCalculator
             DataContext = vm;
         }
 
-        private void ColumnDefinition_Scroll(object sender, System.Windows.Controls.Primitives.ScrollEventArgs e)
+        private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
-
+            Application.Current.Dispatcher.BeginInvoke(new System.Action(() =>
+            {
+                txtWeaponName.Focus();
+                System.Windows.Input.Keyboard.Focus(txtWeaponName);
+            }), System.Windows.Threading.DispatcherPriority.ContextIdle);
         }
 
-        private void SearchBar_Loaded(object sender, RoutedEventArgs e)
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            if (DataContext is ViewModel.MainWindowViewModel vm && vm.HasUnsavedChanges)
+            {
+                var result = MessageBox.Show(
+                    "Do you want to close without saving?",
+                    "There are unsaved changes.",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
 
+                if (result == MessageBoxResult.No)
+                {
+                    e.Cancel = true;
+                }
+            }
         }
     }
 }
