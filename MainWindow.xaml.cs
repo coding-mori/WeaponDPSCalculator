@@ -17,12 +17,12 @@ namespace WeaponDPSCalculator
             DataContext = vm;
         }
 
-        private void BtnAdd_Click(object sender, RoutedEventArgs e)
+        private void Btn_AddClick(object sender, RoutedEventArgs e)
         {
             Application.Current.Dispatcher.BeginInvoke(new System.Action(() =>
             {
                 txtWeaponName.Focus();
-                System.Windows.Input.Keyboard.Focus(txtWeaponName);
+                txtWeaponName.SelectAll();
             }), System.Windows.Threading.DispatcherPriority.ContextIdle);
         }
 

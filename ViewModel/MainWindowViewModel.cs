@@ -88,6 +88,7 @@ namespace WeaponDPSCalculator.ViewModel
 
                         SelectedItem = Items[0];
                     }
+                    HasUnsavedChanges = false;
                 }
                 catch (Exception ex)
                 {
@@ -141,7 +142,7 @@ namespace WeaponDPSCalculator.ViewModel
             {
                 Name = "New Weapon",
                 AttackDamage = 10,
-                AttackSpeed = 1
+                AttackSpeed = 10
             }; ;
             Items.Add(newItem);
             SelectedItem = newItem;
